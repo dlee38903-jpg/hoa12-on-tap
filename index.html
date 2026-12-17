@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#153f64">
+  <title>Ôn tập Hóa học 12 · Học kì I · Mã đề 123</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172b3b;
+      --muted: #647789;
+      --blue: #1d5b88;
+      --blue-dark: #153f64;
+      --line: #d7e2ea;
+      --paper: #fff;
+      --wash: #f3f7fa;
+      --good: #17613a;
+      --good-bg: #eaf6ef;
+      --bad: #a52e28;
+      --bad-bg: #fff0ee;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--wash);
+      font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    .hero {
+      padding: 38px 20px 34px;
+      color: white;
+      background: linear-gradient(125deg, #153f64, #2677a5);
+    }
+    .hero-inner, main { width: min(940px, 100% - 32px); margin: 0 auto; }
+    .eyebrow {
+      margin: 0 0 8px;
+      color: #d6eafa;
+      font-size: .82rem;
+      font-weight: 750;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    h1 { margin: 0; font-size: clamp(1.7rem, 5vw, 2.55rem); line-height: 1.2; }
+    .hero p:last-child { margin: 12px 0 0; color: #e6f2fb; }
+    main { padding: 24px 0 52px; }
+    .toolbar {
+      position: sticky;
+      z-index: 2;
+      top: 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 18px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgb(255 255 255 / 94%);
+      box-shadow: 0 5px 18px rgb(22 48 68 / 7%);
+      backdrop-filter: blur(8px);
+    }
+    .toolbar label { color: var(--muted); font-size: .9rem; font-weight: 650; }
+    select, .button {
+      min-height: 42px;
+      padding: 8px 13px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: white;
+      color: var(--ink);
+    }
+    .button-primary {
+      border-color: var(--blue);
+      color: white;
+      background: var(--blue);
+      font-weight: 700;
+    }
+    .button-primary:hover { background: var(--blue-dark); }
+    .button-quiet:hover, select:hover { border-color: var(--blue); }
+    .toolbar-spacer { flex: 1; }
+    #progress { color: var(--muted); font-size: .9rem; font-weight: 650; }
+    #result {
+      display: none;
+      margin: 0 0 18px;
+      padding: 16px 18px;
+      border: 1px solid #b8d7c4;
+      border-radius: 12px;
+      background: var(--good-bg);
+      color: var(--good);
+      font-weight: 750;
+    }
+    #result.visible { display: block; }
+    .section-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 30px 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #c8dce9;
+    }
+    .section-heading h2 { margin: 0; color: var(--blue-dark); font-size: 1.24rem; }
+    .section-heading span { color: var(--muted); font-size: .88rem; }
+    .question {
+      margin: 12px 0;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--paper);
+      box-shadow: 0 2px 8px rgb(22 48 68 / 3%);
+    }
+    .question.correct { border-color: #8bc6a0; }
+    .question.incorrect { border-color: #e6aaa5; }
+    .question-title { margin: 0 0 13px; font-weight: 680; }
+    .question-number { color: var(--blue); font-weight: 800; }
+    .options { display: grid; gap: 7px; }
+    .option {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 10px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .option:hover { border-color: var(--line); background: #f8fbfd; }
+    .option input { flex: 0 0 auto; margin: 5px 0 0; accent-color: var(--blue); }
+    .tf-options { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tf-options .option { min-width: 116px; border-color: var(--line); }
+    .short-answer { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; }
+    .short-answer input {
+      width: min(260px, 100%);
+      min-height: 42px;
+      padding: 8px 11px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+    .short-answer input:focus, select:focus, button:focus-visible {
+      outline: 3px solid #b9d9f0;
+      outline-offset: 2px;
+    }
+    .answer-feedback {
+      display: none;
+      margin: 14px 0 0;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: #eef5fa;
+      color: #2b506a;
+      font-size: .95rem;
+    }
+    .answer-feedback.visible { display: block; }
+    .answer-feedback strong { color: var(--blue-dark); }
+    .notice {
+      margin: 22px 0 0;
+      padding: 13px 15px;
+      border-left: 4px solid #d09935;
+      border-radius: 6px;
+      background: #fff8e9;
+      color: #664c1d;
+      font-size: .94rem;
+    }
+    footer { padding: 18px; color: var(--muted); text-align: center; font-size: .88rem; }
+    @media (max-width: 620px) {
+      .hero { padding: 30px 0; }
+      .toolbar { position: static; }
+      .toolbar-spacer { display: none; }
+      .toolbar .button { flex: 1; }
+      .question { padding: 15px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">Hóa học 12 · Học kì I · Mã đề 123</p>
+      <h1>Ôn tập và tự kiểm tra</h1>
+      <p>18 câu chọn đáp án · 16 ý đúng/sai · 6 câu trả lời ngắn</p>
+    </div>
+  </header>
+  <main>
+    <div class="toolbar" aria-label="Điều khiển bài ôn tập">
+      <label for="section-filter">Luyện phần</label>
+      <select id="section-filter">
+        <option value="all">Toàn bộ đề (40 ý)</option>
+        <option value="choice">Phần I · Chọn đáp án</option>
+        <option value="truefalse">Phần II · Đúng / sai</option>
+        <option value="short">Phần III · Trả lời ngắn</option>
+      </select>
+      <span class="toolbar-spacer"></span>
+      <span id="progress" aria-live="polite">Đã trả lời 0 / 40</span>
+      <button class="button button-primary" id="submit-btn" type="button">Nộp bài</button>
+      <button class="button button-quiet" id="reset-btn" type="button">Làm lại</button>
+    </div>
+    <div id="result" role="status" aria-live="polite"></div>
+    <div id="quiz"></div>
+    <p class="notice"><strong>Lưu ý từ đề:</strong> Câu 2 Phần III chưa cho nồng độ ban đầu ethylamine. Đáp án 11,9 trong lời giải giả sử nồng độ là 0,1 M.</p>
+  </main>
+  <footer>Nội dung được biên soạn từ PDF đề kiểm tra Học kì I · Hóa học 12 · Mã đề 123.</footer>
+  <script>
+    const sections = [
+      {
+        id: "choice",
+        title: "Phần I · Trắc nghiệm nhiều phương án lựa chọn",
+        subtitle: "18 câu · Chọn một đáp án",
+        questions: [
+          { prompt: "X là thức ăn chính, có nhiều trong gạo, ngô, khoai, sắn; dùng sản xuất glucose và ethyl alcohol. X là chất nào?", options: ["Cellulose", "Glucose", "Saccharose", "Tinh bột"], answer: 3, explanation: "Tinh bột có nhiều trong các loại lương thực này; thủy phân tạo glucose, sau đó lên men tạo ethanol." },
+          { prompt: "Phát biểu nào sai về tính chất vật lí của polymer?", options: ["Polymer thường không tan trong nước nhưng có thể tan trong dung môi thích hợp.", "Polymer được dùng làm nhựa, cao su, tơ, composite, keo dán.", "Polymer có nhiệt độ nóng chảy xác định.", "Ở điều kiện thường, polymer thường là chất rắn không bay hơi."], answer: 2, explanation: "Polymer gồm các phân tử có độ dài mạch khác nhau nên thường nóng chảy trong một khoảng nhiệt độ, không có nhiệt độ nóng chảy xác định." },
+          { prompt: "Cellulose → X₁ → X₂ → X₃ → polyethylene. Nhận định nào không đúng?", options: ["Trong dung dịch kiềm, X₁ hòa tan Cu(OH)₂ tạo dung dịch xanh lam.", "X₃ kích thích quá trình chín của trái cây.", "Bước (1) là thủy phân, bước (2) là lên men.", "X₂ là methanol và có trong xăng E5."], answer: 3, explanation: "X₁ là glucose, X₂ là ethanol, X₃ là ethylene. Xăng E5 chứa ethanol, không phải methanol." },
+          { prompt: "Khi nói về protein, phát biểu nào sai?", options: ["Protein là các polypeptide cao phân tử.", "Protein có phản ứng màu biuret.", "Protein luôn chứa nguyên tố nitrogen.", "Tất cả protein đều tan trong nước tạo dung dịch keo."], answer: 3, explanation: "Protein dạng cầu có thể tan tạo dung dịch keo; protein dạng sợi như keratin, collagen, fibroin không tan trong nước." },
+          { prompt: "Phản ứng nào thuộc loại phản ứng tăng mạch polymer?", options: ["Poly(buta-1,3-diene-acrylonitrile) phản ứng với chlorine.", "Thủy phân poly(ethylene terephthalate).", "Thủy phân protein.", "Đun nóng cao su với lưu huỳnh."], answer: 3, explanation: "Lưu hóa tạo các cầu nối lưu huỳnh giữa những mạch cao su, hình thành mạng không gian và làm tăng mạch." },
+          { prompt: "Tính Atom Economy của phản ứng tạo methyl propionate từ propionic acid và methanol.", options: ["76,9%", "80,4%", "83,0%", "85,0%"], answer: 2, explanation: "CH₃CH₂COOH + CH₃OH → ester + H₂O. AE = 88 / (74 + 32) × 100 ≈ 83,0%." },
+          { prompt: "Công thức của palmitic acid là gì?", options: ["CH₃COOH", "C₃H₅(OH)₃", "C₁₅H₃₁COOH", "C₁₇H₃₅COOH"], answer: 2, explanation: "Palmitic acid có 16 carbon: C₁₅H₃₁COOH." },
+          { prompt: "Keo dán là vật liệu polymer có đặc trưng nào?", options: ["Luôn tạo liên kết hydrogen giữa các vật liệu.", "Gồm vật liệu cốt và vật liệu nền.", "Có khả năng kết dính hai mảnh vật liệu rắn với nhau.", "Chỉ kết dính khi thêm chất đóng rắn."], answer: 2, explanation: "Keo dán có khả năng kết dính hai mảnh vật liệu giống hoặc khác nhau mà không làm biến đổi bản chất vật liệu." },
+          { prompt: "Vì sao thường dùng gạo nếp làm bánh chưng thay vì gạo tẻ?", options: ["Gạo nếp có hàm lượng amylose cao hơn.", "Gạo nếp có hàm lượng amylopectin cao hơn, làm bánh dẻo hơn.", "Gạo nếp không chứa amylopectin.", "Gạo nếp không chứa amylose."], answer: 1, explanation: "Tinh bột gạo nếp giàu amylopectin nên khi nấu có độ dẻo, dính cao; gạo nếp vẫn có một lượng nhỏ amylose." },
+          { prompt: "Chất nào phù hợp nhất để tẩy vết dầu mỡ trên quần áo?", options: ["Dung dịch sodium hydroxide.", "Nước cất.", "Dung dịch xà phòng.", "Nước Javel."], answer: 2, explanation: "Xà phòng nhũ hóa dầu mỡ nhờ đầu ưa nước và đuôi kị nước, giúp vết bẩn phân tán vào nước để rửa trôi." },
+          { prompt: "Kim loại X đẩy được Y khỏi muối Y²⁺; kim loại Y đẩy được M khỏi muối M²⁺. Thứ tự tăng dần tính khử là gì?", options: ["M < X < Y", "X < Y < M", "Y < M < X", "M < Y < X"], answer: 3, explanation: "X có tính khử mạnh hơn Y; Y mạnh hơn M. Vậy M < Y < X." },
+          { prompt: "Nhận định đúng về PVAc và PVOH là gì? (Vinyl acetate trùng hợp tạo PVAc; PVAc thủy phân tạo PVOH.)", options: ["(a), (b), (c)", "(a), (c), (d)", "(a), (b), (d)", "(b), (c), (d)"], answer: 1, explanation: "(a) X là vinyl acetate có C=C; (b) sai vì thủy phân chỉ biến đổi nhóm ester ở nhánh; (c) PVOH không phân nhánh; (d) tạo PVAc bằng phản ứng trùng hợp." },
+          { prompt: "Dầu thực vật thường lỏng, còn đa số mỡ động vật thường rắn là do đâu?", options: ["Dầu và mỡ có nguồn gốc sinh vật khác nhau.", "Mỡ chứa chủ yếu gốc acid béo no, dầu chứa chủ yếu gốc acid béo không no.", "Mỡ chứa chủ yếu gốc acid chưa no, dầu chứa chủ yếu gốc acid no.", "Dầu và mỡ có chức năng vật lí khác nhau trong cơ thể."], answer: 1, explanation: "Gốc acid béo no thường làm chất béo có nhiệt độ nóng chảy cao; liên kết cis ở gốc không no làm mạch gấp, giảm nhiệt độ nóng chảy." },
+          { prompt: "Dãy ion theo chiều giảm dần tính oxi hóa là gì?", options: ["Fe³⁺, Cu²⁺, Ag⁺, Fe²⁺", "Ag⁺, Cu²⁺, Fe³⁺, Fe²⁺", "Ag⁺, Fe³⁺, Cu²⁺, Fe²⁺", "Fe³⁺, Ag⁺, Cu²⁺, Fe²⁺"], answer: 2, explanation: "Theo thứ tự cặp Fe²⁺/Fe < Cu²⁺/Cu < Fe³⁺/Fe²⁺ < Ag⁺/Ag, tính oxi hóa giảm dần: Ag⁺ > Fe³⁺ > Cu²⁺ > Fe²⁺." },
+          { prompt: "Amine nào là chất lỏng ở điều kiện thường?", options: ["Aniline", "Dimethylamine", "Methylamine", "Ethylamine"], answer: 0, explanation: "Methylamine, dimethylamine và ethylamine là khí ở điều kiện thường; aniline là chất lỏng." },
+          { prompt: "Amino acid X có phân tử khối 75 amu. X là chất nào?", options: ["Valine", "Glycine", "Lysine", "Alanine"], answer: 1, explanation: "Glycine H₂N–CH₂–COOH có phân tử khối 75." },
+          { prompt: "Về thủy phân albumin: Pepsin đạt hoạt tính cực đại khoảng pH 2; chymotrypsin cực đại khoảng pH 7–8. Có bao nhiêu nhận định đúng? (a) Albumin là protein sợi không tan; (b) pepsin tối ưu pH 2; (c) cả hai enzyme hoạt động tốt trong acid; (d) chymotrypsin thủy phân albumin trong NaHCO₃ 0,01 M.", options: ["3", "4", "2", "1"], answer: 2, explanation: "(a) sai, albumin là protein dạng cầu; (b) đúng; (c) sai, chymotrypsin hoạt động tốt gần trung tính/kiềm nhẹ; (d) đúng. Có 2 nhận định đúng." },
+          { prompt: "pI của glycine = 6,0; glutamic acid = 3,2; lysine = 9,7. Chọn pH tối ưu để tách cả ba bằng điện di.", options: ["pH = 6,0", "pH = 14,0", "pH = 9,7", "pH = 3,2"], answer: 0, explanation: "Ở pH 6,0: glycine ở dạng lưỡng cực, glutamic acid là anion và lysine là cation; chúng đứng yên hoặc di chuyển theo ba trạng thái khác nhau." }
+        ]
+      },
+      {
+        id: "truefalse",
+        title: "Phần II · Trắc nghiệm đúng / sai",
+        subtitle: "4 câu · Đánh dấu đúng hoặc sai cho từng ý",
+        questions: [
+          {
+            prompt: "Thí nghiệm biuret với lòng trắng trứng: tạo Cu(OH)₂ bằng CuSO₄ và NaOH, sau đó thêm dung dịch lòng trắng trứng.",
+            statements: [
+              ["Có thể dùng phản ứng để phân biệt lòng trắng trứng với Gly-Ala.", true, "Protein cho màu tím biuret; dipeptide Gly-Ala chỉ có một liên kết peptide nên không cho phản ứng màu biuret."],
+              ["Kết tủa xanh lam tạo ở bước 1 tan dần, tạo dung dịch màu tím sau bước 2.", true, "Cu(OH)₂ tạo phức màu tím với các liên kết peptide trong protein."],
+              ["Ở bước 1 nên dùng dư dung dịch NaOH.", true, "Phản ứng màu biuret cần môi trường kiềm."],
+              ["Thay CuSO₄ bằng FeSO₄ thì hiện tượng ở cả hai bước không đổi.", false, "Fe(OH)₂ không tạo phức màu tím với protein; kết tủa cũng có màu và tính chất khác." ]
+            ]
+          },
+          {
+            prompt: "Pin Galvani Zn–Cu: đo thế pin khi thay đổi nồng độ ion ở cathode hoặc anode, giữ điện cực còn lại ở 1,0 M.",
+            statements: [
+              ["Giữ [Zn²⁺] ở anode cố định, thế pin giảm khi [Cu²⁺] ở cathode giảm.", true, "Thí nghiệm 1: [Cu²⁺] giảm 2,0 → 0,5 M thì thế giảm 1,10 → 1,01 V."],
+              ["Giữ [Cu²⁺] ở cathode cố định, thế pin giảm khi [Zn²⁺] ở anode giảm.", false, "Thí nghiệm 2: [Zn²⁺] giảm 2,0 → 0,5 M thì thế tăng 1,00 → 1,11 V."],
+              ["Kết quả ủng hộ giả thuyết thế pin phụ thuộc nồng độ ion kim loại.", true, "Điện thế thay đổi khi thay đổi nồng độ ở mỗi điện cực."],
+              ["Trung bình các số đo trong bảng là sức điện động chuẩn của pin.", false, "Điều kiện chuẩn yêu cầu nồng độ ion đều 1 M; bảng cho 1,06 V ở điều kiện đó. Trung bình các số đo không phải định nghĩa của E°."]
+            ]
+          },
+          {
+            prompt: "Nhựa polystyrene (PS), ký hiệu tái chế số 6, được dùng làm một số đồ nhựa dùng một lần.",
+            statements: [
+              ["Trong mắt xích PS có 4 liên kết π.", false, "Mắt xích –CH₂–CH(C₆H₅)– còn 3 liên kết π trong vòng benzene; liên kết đôi styrene đã mở ra."],
+              ["PS được dùng đựng thực phẩm hoặc đồ uống ở nhiệt độ thường.", true, "Một số sản phẩm PS dùng cho đồ ăn, thức uống ở nhiệt độ thường."],
+              ["Không nên dùng PS trong lò vi sóng để hâm nóng thức ăn.", true, "PS kém bền nhiệt, có thể biến dạng khi đun nóng; cần tuân theo hướng dẫn của sản phẩm."],
+              ["Polystyrene tạo thành do phản ứng trùng ngưng styrene.", false, "Styrene có liên kết C=C nên tạo PS bằng phản ứng trùng hợp."]
+            ]
+          },
+          {
+            prompt: "Phủ bạc lên thủy tinh để chế tạo gương hoặc ruột phích bằng phản ứng tráng bạc.",
+            statements: [
+              ["Khối lượng glucose cần cho 2.400 gương 40 × 60 cm, lớp bạc dày 10⁻⁵ cm, hiệu suất 96% là 524,5 g (DAg = 10,49 g/cm³).", true, "VAg = 57,6 cm³; mAg = 604,224 g; theo tỉ lệ 1 mol glucose tạo 2 mol Ag và hiệu suất 96%, cần khoảng 524,5 g glucose."],
+              ["Lớp bạc có thể tạo bởi phản ứng tráng bạc của glucose.", true, "Glucose khử phức bạc ammine thành bạc kim loại bám trên bề mặt."],
+              ["Glucose tham gia phản ứng tráng bạc nhờ có nhiều nhóm –OH liền kề.", false, "Tính khử trong phản ứng tráng bạc do nhóm aldehyde; các nhóm –OH liền kề liên quan đến phản ứng với Cu(OH)₂."],
+              ["Trong phản ứng tráng bạc, glucose bị oxi hóa thành ammonium gluconate.", true, "Trong môi trường thuốc thử Tollens, nhóm –CHO bị oxi hóa thành muối ammonium gluconate."]
+            ]
+          }
+        ]
+      },
+      {
+        id: "short",
+        title: "Phần III · Trắc nghiệm trả lời ngắn",
+        subtitle: "6 câu · Nhập kết quả số",
+        questions: [
+          { prompt: "Sản xuất nylon-6,6: có 1.460 kg adipic acid, 10% hỏng; 713 kg hexamethylenediamine; hiệu suất 92%. Khối lượng nylon tối đa thu được là bao nhiêu kg? (Làm tròn đến số nguyên.)", answer: 1278, tolerance: 0.5, unit: "kg", explanation: "Adipic acid dùng được 1.314 kg = 9 kmol; diamine = 713/116 ≈ 6,1466 kmol nên diamine giới hạn. m = 6,1466 × 226 × 92% ≈ 1.278 kg." },
+          { prompt: "Dung dịch ethylamine có Kb = 5,7 × 10⁻⁴ ở 25 °C. Tính pH, làm tròn đến 0,1. (Theo lời giải PDF, giả sử nồng độ ethylamine ban đầu là 0,1 M.)", answer: 11.9, tolerance: 0.06, unit: "pH", explanation: "Với C = 0,1 M, [OH⁻] ≈ 7,27 × 10⁻³ M; pOH ≈ 2,14 nên pH ≈ 11,9. Lưu ý đề gốc thiếu nồng độ ban đầu." },
+          { prompt: "Có bao nhiêu chất khi thủy phân hoàn toàn chỉ tạo glucose: saccharose, fructose, amylose, amylopectin, cellulose, triolein?", answer: 3, tolerance: 0, explanation: "Amylose, amylopectin và cellulose khi thủy phân hoàn toàn chỉ tạo glucose." },
+          { prompt: "Cần sản xuất 2.000 bánh xà phòng 100 g, chứa 72% muối sodium của acid béo; đóng gói hao hụt 4%. Tính khối lượng chất béo cần dùng, làm tròn đến kg.", answer: 183, tolerance: 0.5, unit: "kg", explanation: "Cần tạo 150 kg muối trước hao hụt. 100 g hỗn hợp chất béo tạo khoảng 81,821 g muối; x ≈ 150 × 100 / 81,821 ≈ 183 kg." },
+          { prompt: "Pin hydrogen–oxygen tạo 1 kWh điện (3.600 kJ), hiệu suất oxi hóa hydrogen 80%. Tính khối lượng H₂ cần tiêu thụ, làm tròn đến 0,1 g. Biết ΔfH°[H₂O(l)] = −285,8 kJ/mol.", answer: 31.5, tolerance: 0.06, unit: "g", explanation: "Mỗi mol H₂ cho 285,8 kJ; cần 3.600/285,8 mol phản ứng, chia cho hiệu suất 0,8 rồi nhân 2 g/mol: m ≈ 31,5 g." },
+          { prompt: "Có bao nhiêu vật liệu polymer trong danh sách có nguồn gốc từ cellulose: sợi bông, tơ tằm, len, tơ cellulose acetate, tơ nitron, tơ visco?", answer: 3, tolerance: 0, explanation: "Sợi bông, tơ cellulose acetate và tơ visco có nguồn gốc từ cellulose." }
+        ]
+      }
+    ];
+
+    const quiz = document.getElementById("quiz");
+    const filter = document.getElementById("section-filter");
+    const progress = document.getElementById("progress");
+    const result = document.getElementById("result");
+    let submitted = false;
+
+    function render() {
+      const active = filter.value;
+      quiz.replaceChildren();
+      sections.filter(section => active === "all" || section.id === active).forEach(section => {
+        const heading = document.createElement("div");
+        heading.className = "section-heading";
+        heading.innerHTML = `<h2>${section.title}</h2><span>${section.subtitle}</span>`;
+        quiz.append(heading);
+        section.questions.forEach((question, index) => {
+          const article = document.createElement("article");
+          article.className = "question";
+          article.dataset.section = section.id;
+          article.dataset.index = index;
+          const title = document.createElement("p");
+          title.className = "question-title";
+          title.innerHTML = `<span class="question-number">Câu ${index + 1}.</span> ${question.prompt}`;
+          article.append(title);
+          if (question.options) {
+            const options = document.createElement("div");
+            options.className = "options";
+            question.options.forEach((option, optionIndex) => {
+              const label = document.createElement("label");
+              label.className = "option";
+              label.innerHTML = `<input type="radio" name="${section.id}-${index}" value="${optionIndex}"><span><strong>${String.fromCharCode(65 + optionIndex)}.</strong> ${option}</span>`;
+              options.append(label);
+            });
+            article.append(options);
+          } else if (question.statements) {
+            question.statements.forEach((statement, statementIndex) => {
+              const row = document.createElement("div");
+              row.className = "statement";
+              const text = document.createElement("p");
+              text.className = "question-title";
+              text.innerHTML = `<strong>(${String.fromCharCode(97 + statementIndex)})</strong> ${statement[0]}`;
+              const choices = document.createElement("div");
+              choices.className = "tf-options";
+              ["Đúng", "Sai"].forEach((labelText, value) => {
+                const label = document.createElement("label");
+                label.className = "option";
+                label.innerHTML = `<input type="radio" name="${section.id}-${index}-${statementIndex}" value="${value}"><span>${labelText}</span>`;
+                choices.append(label);
+              });
+              row.append(text, choices);
+              article.append(row);
+            });
+          } else {
+            const answer = document.createElement("label");
+            answer.className = "short-answer";
+            answer.innerHTML = `<span>Đáp án của bạn:</span><input type="text" inputmode="decimal" autocomplete="off" aria-label="Đáp án câu ${index + 1}">${question.unit ? `<span>${question.unit}</span>` : ""}`;
+            article.append(answer);
+          }
+          const feedback = document.createElement("div");
+          feedback.className = "answer-feedback";
+          feedback.setAttribute("aria-live", "polite");
+          article.append(feedback);
+          quiz.append(article);
+        });
+      });
+      submitted = false;
+      result.classList.remove("visible");
+      updateProgress();
+    }
+
+    function updateProgress() {
+      let total = 0;
+      let answered = 0;
+      document.querySelectorAll(".question").forEach(article => {
+        const section = sections.find(item => item.id === article.dataset.section);
+        const question = section.questions[Number(article.dataset.index)];
+        if (question.statements) {
+          question.statements.forEach((_, i) => {
+            total++;
+            if (article.querySelector(`input[name="${section.id}-${article.dataset.index}-${i}"]:checked`)) answered++;
+          });
+        } else {
+          total++;
+          const input = question.options
+            ? article.querySelector("input[type=radio]:checked")
+            : article.querySelector(".short-answer input");
+          if (input && (input.type !== "text" || input.value.trim())) answered++;
+        }
+      });
+      progress.textContent = `Đã trả lời ${answered} / ${total}`;
+    }
+
+    function shortIsCorrect(input, question) {
+      const value = Number.parseFloat(input.value.trim().replace(",", "."));
+      return Number.isFinite(value) && Math.abs(value - question.answer) <= question.tolerance;
+    }
+
+    function submit() {
+      submitted = true;
+      let correct = 0;
+      let total = 0;
+      let unanswered = 0;
+      document.querySelectorAll(".question").forEach(article => {
+        article.classList.remove("correct", "incorrect");
+        const feedback = article.querySelector(".answer-feedback");
+        feedback.replaceChildren();
+        feedback.classList.add("visible");
+        const section = sections.find(item => item.id === article.dataset.section);
+        const question = section.questions[Number(article.dataset.index)];
+        const details = [];
+        let questionCorrect = true;
+
+        if (question.options) {
+          total++;
+          const selected = article.querySelector("input[type=radio]:checked");
+          if (!selected) unanswered++;
+          questionCorrect = !!selected && Number(selected.value) === question.answer;
+          if (questionCorrect) correct++;
+          details.push(`<strong>Đáp án: ${String.fromCharCode(65 + question.answer)}. ${question.options[question.answer]}</strong>`);
+          details.push(question.explanation);
+        } else if (question.statements) {
+          question.statements.forEach((statement, i) => {
+            total++;
+            const selected = article.querySelector(`input[name="${section.id}-${article.dataset.index}-${i}"]:checked`);
+            if (!selected) unanswered++;
+            const isCorrect = !!selected && Number(selected.value) === (statement[1] ? 0 : 1);
+            if (isCorrect) correct++;
+            questionCorrect = questionCorrect && isCorrect;
+            details.push(`<strong>(${String.fromCharCode(97 + i)}) ${statement[1] ? "Đúng" : "Sai"}.</strong> ${statement[2]}`);
+          });
+        } else {
+          total++;
+          const input = article.querySelector(".short-answer input");
+          if (!input.value.trim()) unanswered++;
+          questionCorrect = shortIsCorrect(input, question);
+          if (questionCorrect) correct++;
+          details.push(`<strong>Đáp án: ${question.answer}${question.unit ? " " + question.unit : ""}.</strong>`);
+          details.push(question.explanation);
+        }
+
+        article.classList.add(questionCorrect ? "correct" : "incorrect");
+        details.forEach(text => {
+          const line = document.createElement("p");
+          line.innerHTML = text;
+          line.style.margin = "0 0 5px";
+          feedback.append(line);
+        });
+      });
+      result.textContent = `Kết quả: ${correct} / ${total} ý đúng${unanswered ? ` · ${unanswered} ý chưa trả lời` : ""}. Đọc phần giải thích dưới từng câu để ôn lại.`;
+      result.classList.add("visible");
+      result.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      updateProgress();
+    }
+
+    quiz.addEventListener("input", () => { updateProgress(); if (submitted) submit(); });
+    quiz.addEventListener("change", () => { updateProgress(); if (submitted) submit(); });
+    filter.addEventListener("change", render);
+    document.getElementById("submit-btn").addEventListener("click", submit);
+    document.getElementById("reset-btn").addEventListener("click", render);
+    render();
+  </script>
+</body>
+</html>
